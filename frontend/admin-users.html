@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - e-Spectrum Admin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: #f9fafb;
+            transition: all 0.3s;
+            margin-bottom: 24px;
+        }
+        
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .upload-area.dragover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        
+        .users-table th,
+        .users-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .users-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .users-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-inactive {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2><a href="admin-dashboard.html" style="text-decoration: none; color: inherit;">← e-Spectrum Admin</a></h2>
+                </div>
+                <div class="nav-user">
+                    <span id="userName">Admin User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>User Management</h1>
+                <p>View students and upload bulk user data</p>
+            </div>
+
+            <!-- Bulk Upload Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📁 Bulk User Upload</h3>
+                </div>
+                <div class="card-content">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📄</div>
+                        <h4>Drop Excel file here or click to browse</h4>
+                        <p style="color: #6b7280; margin: 8px 0;">Upload an Excel file (.xlsx, .xls) with student data</p>
+                        <button type="button" class="btn" onclick="document.getElementById('fileInput').click()">
+                            Choose File
+                        </button>
+                        <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls" />
+                    </div>
+                    
+                    <div style="background: #f0f9ff; border: 1px solid #0284c7; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <h5 style="color: #0284c7; margin-bottom: 8px;">📋 Excel Format Required:</h5>
+                        <p style="color: #374151; font-size: 14px; margin: 0;">
+                            Columns: <strong>firstName</strong>, <strong>lastName</strong>, <strong>email</strong>, <strong>employeeId</strong>, <strong>password</strong>
+                        </p>
+                    </div>
+                    
+                    <div id="uploadProgress" class="hidden" style="margin-top: 16px;">
+                        <div style="background: #f3f4f6; border-radius: 8px; height: 8px; overflow: hidden; margin-bottom: 8px;">
+                            <div id="progressBar" style="background: #3b82f6; height: 100%; width: 0%; transition: width 0.3s;"></div>
+                        </div>
+                        <p id="uploadStatus" style="color: #6b7280; font-size: 14px; margin: 0;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">-</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeUsers">-</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="enrolledUsers">-</div>
+                    <div class="stat-label">Enrolled in Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="newUsers">-</div>
+                    <div class="stat-label">New This Month</div>
+                </div>
+            </div>
+
+            <!-- Users List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">👥 All Students</h3>
+                </div>
+                <div class="card-content">
+                    <div id="usersContainer" class="loading">Loading users...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin-users.js"></script>
+</body>
+</html>

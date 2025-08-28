@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(C:\\Users\\Thomas Mayaya\\Desktop\\App\\LEARNING PLATFORM\\e-Spectrum/**)",
+      "Read(C:\\Users\\Thomas Mayaya\\Desktop\\App\\LEARNING PLATFORM\\e-Spectrum\\frontend\\src\\contexts/**)",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": [],
+    "additionalDirectories": [
+      "C:\\Users\\Thomas Mayaya\\Desktop\\App\\LEARNING PLATFORM\\e-Spectrum\\frontend"
+    ]
+  }
+}

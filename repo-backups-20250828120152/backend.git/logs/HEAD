@@ -1,0 +1,6 @@
+0000000000000000000000000000000000000000 2b2eed3723e977235c5ea212ea7103dc23cbd70e darknightzm <tmayaya2002@gmail.com> 1756368063 +0200	commit (initial): first commit
+2b2eed3723e977235c5ea212ea7103dc23cbd70e 72b3569bf490cc735ea2ff8e2eecefed360702bf darknightzm <tmayaya2002@gmail.com> 1756370054 +0200	commit: chore(server): default PORT=3000 and write server-info to frontend
+72b3569bf490cc735ea2ff8e2eecefed360702bf 72b3569bf490cc735ea2ff8e2eecefed360702bf darknightzm <tmayaya2002@gmail.com> 1756370536 +0200	checkout: moving from master to master
+72b3569bf490cc735ea2ff8e2eecefed360702bf ebb2cd2725a0b8dce92260343d8cada65a6aaea0 darknightzm <tmayaya2002@gmail.com> 1756370600 +0200	merge origin/frontend-changes: Merge made by the 'ort' strategy.
+ebb2cd2725a0b8dce92260343d8cada65a6aaea0 0000000000000000000000000000000000000000 darknightzm <tmayaya2002@gmail.com> 1756371388 +0200	Branch: renamed refs/heads/master to refs/heads/main
+0000000000000000000000000000000000000000 ebb2cd2725a0b8dce92260343d8cada65a6aaea0 darknightzm <tmayaya2002@gmail.com> 1756371388 +0200	Branch: renamed refs/heads/master to refs/heads/main

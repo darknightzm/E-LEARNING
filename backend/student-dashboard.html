@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - e-Spectrum</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2>e-Spectrum Learning</h2>
+                </div>
+                <div class="nav-user">
+                    <span id="userName">Student</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1 id="welcomeMessage">Welcome to e-Spectrum</h1>
+                <p>Your professional development learning platform</p>
+            </div>
+
+            <!-- Progress Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="enrolledCourses">0</div>
+                    <div class="stat-label">Enrolled Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedCourses">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="certificatesEarned">0</div>
+                    <div class="stat-label">Certificates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="hoursLearned">0</div>
+                    <div class="stat-label">Hours Learned</div>
+                </div>
+            </div>
+
+            <!-- Available Courses -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📚 Available Courses</h3>
+                </div>
+                <div class="card-content">
+                    <div id="coursesContainer" class="loading">Loading courses...</div>
+                </div>
+            </div>
+
+            <!-- My Courses -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🎓 My Enrolled Courses</h3>
+                </div>
+                <div class="card-content">
+                    <div id="myCourses" class="loading">Loading your courses...</div>
+                </div>
+            </div>
+
+            <!-- My Certificates -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🏆 My Certificates</h3>
+                </div>
+                <div class="card-content">
+                    <div id="myCertificates" class="loading">Loading certificates...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - e-Spectrum</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2>e-Spectrum Admin</h2>
+                </div>
+                <div class="nav-user">
+                    <span id="userName">Admin User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage courses, users, and platform settings</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">-</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCourses">-</div>
+                    <div class="stat-label">Total Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeUsers">-</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="newUsers">-</div>
+                    <div class="stat-label">New This Month</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📚 Course Management</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Create, edit, and manage training courses</p>
+                        <button class="btn" onclick="window.location.href='admin-courses.html'">Manage Courses</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">👥 User Management</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>View users, upload bulk student data</p>
+                        <button class="btn" onclick="window.location.href='admin-users.html'">Manage Users</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🏆 Certificates</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Upload and manage course certificates</p>
+                        <button class="btn" onclick="window.location.href='admin-certificates.html'">Manage Certificates</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Analytics</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>View platform usage and progress reports</p>
+                        <button class="btn btn-secondary">Coming Soon</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Activity</h3>
+                </div>
+                <div class="card-content">
+                    <div id="recentActivity" class="loading">Loading recent activity...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

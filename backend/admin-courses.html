@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management - e-Spectrum Admin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #374151;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .video-inputs {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .video-input-group {
+            display: grid;
+            grid-template-columns: 2fr 3fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+            margin-bottom: 12px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            min-width: auto;
+        }
+        
+        .btn-danger {
+            background: #dc2626;
+        }
+        
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2><a href="admin-dashboard.html" style="text-decoration: none; color: inherit;">← e-Spectrum Admin</a></h2>
+                </div>
+                <div class="nav-user">
+                    <span id="userName">Admin User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Course Management</h1>
+                <p>Create, edit, and manage training courses</p>
+            </div>
+
+            <!-- Add/Edit Course Form -->
+            <div class="form-container">
+                <h3 style="margin-bottom: 20px;">Add New Course</h3>
+                <form id="courseForm">
+                    <div class="form-group">
+                        <label for="courseTitle">Course Title</label>
+                        <input type="text" id="courseTitle" name="title" required placeholder="e.g., Financial Planning Fundamentals">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseDescription">Description</label>
+                        <textarea id="courseDescription" name="description" required placeholder="Describe what students will learn in this course..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseCategory">Category</label>
+                        <input type="text" id="courseCategory" name="category" placeholder="e.g., Financial Planning, Communication">
+                    </div>
+                    
+                    <div class="video-inputs">
+                        <h4 style="margin-bottom: 16px;">Course Videos</h4>
+                        <div id="videoInputs">
+                            <div class="video-input-group">
+                                <input type="text" placeholder="Video Title" name="videoTitle[]" required>
+                                <input type="url" placeholder="Video URL (YouTube/Vimeo)" name="videoUrl[]" required>
+                                <input type="text" placeholder="Duration" name="videoDuration[]">
+                                <button type="button" class="btn btn-danger btn-small" onclick="removeVideoInput(this)">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addVideoInput()">+ Add Video</button>
+                    </div>
+                    
+                    <div class="course-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear</button>
+                        <button type="submit" class="btn">Save Course</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Existing Courses -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Existing Courses</h3>
+                </div>
+                <div class="card-content">
+                    <div id="coursesContainer" class="loading">Loading courses...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin-courses.js"></script>
+</body>
+</html>

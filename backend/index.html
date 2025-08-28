@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Spectrum Learning Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="header">
+                <h1>e-Spectrum</h1>
+                <p>Spectrum Credit Learning Platform</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <div id="error-message" class="error-message hidden"></div>
+                
+                <button type="submit" id="loginBtn" class="login-btn">
+                    <span id="loginText">Sign In</span>
+                    <span id="loadingText" class="hidden">Signing In...</span>
+                </button>
+            </form>
+            
+            <div class="credentials-info">
+                <p><strong>Admin:</strong> admin@spectrumcredit.com</p>
+                <p><small>Students: Use credentials provided by admin</small></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
